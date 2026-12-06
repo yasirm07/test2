@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Empire 👑</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#14101f;color:#f4f0ff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .card{width:100%;max-width:420px;text-align:center}
+  h1{font-size:2.4rem;margin:0 0 6px}
+  p{color:#b9b0d0;margin:0 0 22px}
+  input{width:100%;font-size:1.4rem;padding:16px;border-radius:14px;border:2px solid #3a3058;background:#201a33;color:#fff;text-align:center;outline:none}
+  input:focus{border-color:#a78bfa}
+  button{width:100%;margin-top:12px;font-size:1.2rem;font-weight:700;padding:16px;border:0;border-radius:14px;background:#a78bfa;color:#14101f;cursor:pointer}
+  button:disabled{opacity:.5}
+  button.ghost{background:transparent;color:#b9b0d0;border:2px solid #3a3058;font-size:1rem;padding:12px}
+  .msg{margin-top:14px;min-height:1.4em}
+  .ok{color:#86efac}.err{color:#fca5a5}
+  ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
+  li{background:#201a33;border:2px solid #3a3058;border-radius:12px;padding:14px;font-size:1.4rem;font-weight:600}
+  .count{font-size:3rem;font-weight:800;color:#a78bfa}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="card">
+
+  <!-- PLAYER VIEW -->
+  <div id="player">
+    <h1>👑 Empire</h1>
+    <p>Drop your word. Totally anonymous.</p>
+    <form id="f">
+      <input id="w" maxlength="60" placeholder="your word…" autocomplete="off" autocapitalize="off">
+      <button id="sb" type="submit">Submit</button>
+    </form>
+    <div id="m" class="msg"></div>
+  </div>
+
+  <!-- HOST VIEW (open with #host) -->
+  <div id="host" class="hidden">
+    <h1>👑 Host</h1>
+    <div class="count" id="c">0</div>
+    <p>words in</p>
+    <ul id="list" class="hidden"></ul>
+    <button id="rev">Reveal words</button>
+    <button id="reset" class="ghost">New round (clear)</button>
+    <div id="hm" class="msg"></div>
+  </div>
+
+</div>
+<script>
+// Backend: ntfy.sh (free, no accounts). Random-ish channel name so randoms can't find it.
+const TOPIC = "empire-game-x7k2q9vh4m";
+const BASE = "https://ntfy.sh/" + TOPIC;
+const $ = id => document.getElementById(id);
+
+if (location.hash === "#host") {
+  $("player").classList.add("hidden");
+  $("host").classList.remove("hidden");
+  let words = [], revealed = false;
+  const roundStart = () => localStorage.getItem("empireRound") || "0";
+
+  async function load() {
+    try {
+      const r = await fetch(BASE + "/json?poll=1&since=all");
+      const txt = await r.text();
+      const since = Number(roundStart());
+      words = txt.split("\n").filter(Boolean).map(l => JSON.parse(l))
+        .filter(e => e.event === "message" && e.time >= since)
+        .map(e => e.message).sort((a, b) => a.localeCompare(b, undefined, {sensitivity: "base"}));
+      $("c").textContent = words.length;
+      $("hm").textContent = "";
+      if (revealed) render();
+    } catch (e) { $("hm").className = "msg err"; $("hm").textContent = "Can't reach server, retrying…"; }
+  }
+  function render() {
+    $("list").innerHTML = "";
+    words.forEach(w => { const li = document.createElement("li"); li.textContent = w; $("list").appendChild(li); });
+  }
+  $("rev").onclick = () => {
+    revealed = !revealed;
+    $("list").classList.toggle("hidden", !revealed);
+    $("rev").textContent = revealed ? "Hide words" : "Reveal words";
+    if (revealed) render();
+  };
+  $("reset").onclick = () => {
+    if (!confirm("Clear all words and start a new round?")) return;
+    localStorage.setItem("empireRound", String(Math.floor(Date.now() / 1000)));
+    revealed = true; $("rev").click(); load();
+  };
+  load(); setInterval(load, 3000);
+} else {
+  $("f").onsubmit = async e => {
+    e.preventDefault();
+    const w = $("w").value.trim();
+    if (!w) return;
+    $("sb").disabled = true; $("m").className = "msg"; $("m").textContent = "Sending…";
+    try {
+      const r = await fetch(BASE, { method: "POST", body: w });
+      if (!r.ok) throw 0;
+      $("w").value = "";
+      $("m").className = "msg ok"; $("m").textContent = "✅ Locked in. Don't tell anyone!";
+    } catch (_) {
+      $("m").className = "msg err"; $("m").textContent = "Didn't send — try again";
+    }
+    $("sb").disabled = false;
+  };
+}
+</script>
+</body>
+</html>
