@@ -3,74 +3,123 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Empire 👑</title>
+<title>Neha's 30th · Empire 🥤</title>
 <style>
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,system-ui,sans-serif;background:#14101f;color:#f4f0ff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-  .card{width:100%;max-width:420px;text-align:center}
-  h1{font-size:2.4rem;margin:0 0 6px}
-  p{color:#b9b0d0;margin:0 0 22px}
-  input{width:100%;font-size:1.4rem;padding:16px;border-radius:14px;border:2px solid #3a3058;background:#201a33;color:#fff;text-align:center;outline:none}
-  input:focus{border-color:#a78bfa}
-  button{width:100%;margin-top:12px;font-size:1.2rem;font-weight:700;padding:16px;border:0;border-radius:14px;background:#a78bfa;color:#14101f;cursor:pointer}
+  body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;color:#1a1a1a;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
+    background:linear-gradient(115deg,#d9dce0 0%,#f7f8f9 22%,#b9bec4 45%,#eef0f2 62%,#c4c8cd 80%,#f4f5f6 100%);background-attachment:fixed}
+  .card{width:100%;max-width:420px;text-align:center;background:#fff;border-radius:24px;padding:30px 22px 26px;box-shadow:0 18px 50px rgba(0,0,0,.18);position:relative;overflow:hidden}
+  .card:before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:#e4002b}
+  .bubbles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .bubbles i{position:absolute;bottom:-20px;border-radius:50%;border:1.5px solid rgba(228,0,43,.25);animation:up linear infinite}
+  @keyframes up{to{transform:translateY(-120vh)}}
+  .tag{display:inline-block;background:#e4002b;color:#fff;font-weight:800;letter-spacing:.18em;font-size:.72rem;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+  h1{font-size:2.6rem;margin:14px 0 2px;font-weight:300;letter-spacing:-.02em}
+  h1 b{font-weight:900;color:#e4002b}
+  .sub{color:#6b7076;margin:0 0 22px;font-size:.95rem;letter-spacing:.04em}
+  .stripe{height:3px;width:70px;margin:0 auto 20px;background:linear-gradient(90deg,#e4002b,#1a1a1a,#b9bec4)}
+  input{width:100%;font-size:1.35rem;padding:15px;border-radius:14px;border:2px solid #c4c8cd;background:#f4f5f6;color:#1a1a1a;text-align:center;outline:none}
+  input:focus{border-color:#e4002b;background:#fff}
+  button{width:100%;margin-top:12px;font-size:1.1rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:16px;border:0;border-radius:14px;background:#e4002b;color:#fff;cursor:pointer}
+  button:active{transform:scale(.98)}
   button:disabled{opacity:.5}
-  button.ghost{background:transparent;color:#b9b0d0;border:2px solid #3a3058;font-size:1rem;padding:12px}
-  .msg{margin-top:14px;min-height:1.4em}
-  .ok{color:#86efac}.err{color:#fca5a5}
-  ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
-  li{background:#201a33;border:2px solid #3a3058;border-radius:12px;padding:14px;font-size:1.4rem;font-weight:600}
-  .count{font-size:3rem;font-weight:800;color:#a78bfa}
+  button.dark{background:#1a1a1a}
+  button.ghost{background:transparent;color:#6b7076;border:2px solid #c4c8cd;font-size:.85rem;padding:12px}
+  .msg{margin-top:14px;min-height:1.4em;font-weight:600}
+  .ok{color:#0a8a3a}.err{color:#e4002b}
+  ul{list-style:none;padding:0;margin:16px 0 4px;display:grid;gap:8px}
+  li{background:linear-gradient(90deg,#f4f5f6,#e3e6e9);border-left:5px solid #e4002b;border-radius:10px;padding:13px;font-size:1.3rem;font-weight:700}
+  .count{font-size:4rem;font-weight:900;color:#e4002b;line-height:1}
+  .lbl{color:#6b7076;text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;margin:4px 0 18px}
+  .section{border-top:1px dashed #c4c8cd;margin-top:20px;padding-top:16px}
   .hidden{display:none}
+  .foot{margin-top:18px;font-size:.75rem;color:#9aa0a6;letter-spacing:.1em}
 </style>
 </head>
 <body>
 <div class="card">
+  <div class="bubbles" id="bub"></div>
+  <span class="tag">Neha's 30th 🥂</span>
+  <h1>Empire <b>Diet</b></h1>
+  <div class="stripe"></div>
 
   <!-- PLAYER VIEW -->
   <div id="player">
-    <h1>👑 Empire</h1>
-    <p>Drop your word. Totally anonymous.</p>
+    <p class="sub">Zero sugar. Zero names. Just your word.</p>
     <form id="f">
       <input id="w" maxlength="60" placeholder="your word…" autocomplete="off" autocapitalize="off">
-      <button id="sb" type="submit">Submit</button>
+      <button id="sb" type="submit">Pop it in 🥤</button>
     </form>
     <div id="m" class="msg"></div>
   </div>
 
   <!-- HOST VIEW (open with #host) -->
   <div id="host" class="hidden">
-    <h1>👑 Host</h1>
     <div class="count" id="c">0</div>
-    <p>words in</p>
-    <ul id="list" class="hidden"></ul>
-    <button id="rev">Reveal words</button>
-    <button id="reset" class="ghost">New round (clear)</button>
+    <div class="lbl">words fizzing in</div>
+    <form id="hf">
+      <input id="hw" maxlength="60" placeholder="add your own word…" autocomplete="off" autocapitalize="off">
+      <button id="hsb" type="submit" class="dark">Add my word</button>
+    </form>
+    <div class="section">
+      <button id="rev">Reveal words</button>
+      <ul id="list" class="hidden"></ul>
+      <button id="reset" class="ghost">New round (clear)</button>
+    </div>
     <div id="hm" class="msg"></div>
   </div>
 
+  <div class="foot">HAPPY 30TH NEHA · STAY BUBBLY</div>
 </div>
 <script>
-// Backend: ntfy.sh (free, no accounts). Random-ish channel name so randoms can't find it.
+// Backend: ntfy.sh (free, no accounts).
 const TOPIC = "empire-game-x7k2q9vh4m";
 const BASE = "https://ntfy.sh/" + TOPIC;
 const $ = id => document.getElementById(id);
+
+// bubbles
+for (let i = 0; i < 14; i++) {
+  const b = document.createElement("i"), s = 6 + Math.random() * 16;
+  b.style.cssText = `left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s`;
+  $("bub").appendChild(b);
+}
+
+async function send(word) {
+  const r = await fetch(BASE, { method: "POST", body: word });
+  if (!r.ok) throw new Error("send failed");
+}
+function wire(form, input, btn, msg, okText, after) {
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const w = input.value.trim();
+    if (!w) return;
+    btn.disabled = true; msg.className = "msg"; msg.textContent = "Sending…";
+    try {
+      await send(w);
+      input.value = "";
+      msg.className = "msg ok"; msg.textContent = okText;
+      after && after();
+    } catch (_) { msg.className = "msg err"; msg.textContent = "Didn't send — try again"; }
+    btn.disabled = false;
+  };
+}
 
 if (location.hash === "#host") {
   $("player").classList.add("hidden");
   $("host").classList.remove("hidden");
   let words = [], revealed = false;
-  const roundStart = () => localStorage.getItem("empireRound") || "0";
+  const roundStart = () => Number(localStorage.getItem("empireRound") || "0");
 
   async function load() {
     try {
       const r = await fetch(BASE + "/json?poll=1&since=all");
       const txt = await r.text();
-      const since = Number(roundStart());
       words = txt.split("\n").filter(Boolean).map(l => JSON.parse(l))
-        .filter(e => e.event === "message" && e.time >= since)
-        .map(e => e.message).sort((a, b) => a.localeCompare(b, undefined, {sensitivity: "base"}));
+        .filter(e => e.event === "message" && e.time >= roundStart())
+        .map(e => e.message)
+        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: "base" }));
       $("c").textContent = words.length;
-      $("hm").textContent = "";
+      if ($("hm").classList.contains("err")) $("hm").textContent = "";
       if (revealed) render();
     } catch (e) { $("hm").className = "msg err"; $("hm").textContent = "Can't reach server, retrying…"; }
   }
@@ -78,6 +127,7 @@ if (location.hash === "#host") {
     $("list").innerHTML = "";
     words.forEach(w => { const li = document.createElement("li"); li.textContent = w; $("list").appendChild(li); });
   }
+  wire($("hf"), $("hw"), $("hsb"), $("hm"), "✅ Your word is in", load);
   $("rev").onclick = () => {
     revealed = !revealed;
     $("list").classList.toggle("hidden", !revealed);
@@ -87,25 +137,13 @@ if (location.hash === "#host") {
   $("reset").onclick = () => {
     if (!confirm("Clear all words and start a new round?")) return;
     localStorage.setItem("empireRound", String(Math.floor(Date.now() / 1000)));
-    revealed = true; $("rev").click(); load();
+    if (revealed) $("rev").click();
+    $("hm").textContent = "";
+    load();
   };
   load(); setInterval(load, 3000);
 } else {
-  $("f").onsubmit = async e => {
-    e.preventDefault();
-    const w = $("w").value.trim();
-    if (!w) return;
-    $("sb").disabled = true; $("m").className = "msg"; $("m").textContent = "Sending…";
-    try {
-      const r = await fetch(BASE, { method: "POST", body: w });
-      if (!r.ok) throw 0;
-      $("w").value = "";
-      $("m").className = "msg ok"; $("m").textContent = "✅ Locked in. Don't tell anyone!";
-    } catch (_) {
-      $("m").className = "msg err"; $("m").textContent = "Didn't send — try again";
-    }
-    $("sb").disabled = false;
-  };
+  wire($("f"), $("w"), $("sb"), $("m"), "✅ Locked in. Don't tell anyone!");
 }
 </script>
 </body>
